@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#020b1a" />
         <title>NEURO_LEX // V1.0</title>
         <!-- Фавикон -->
         <link rel="icon" type="image/png" href="samurai.png" />
@@ -98,6 +99,19 @@
             /* АНИМИРОВАННЫЙ ОСНОВНОЙ ФОН С СИНИМ СВЕЧЕНИЕМ */
             body {
                 background-color: #020b1a;
+                min-height: 100%;
+                overscroll-behavior-y: none; /* Убирает «оттягивание» экрана вверху и внизу */
+            }
+
+            /* Выносим фон-сетку на фиксированный слой, чтобы он не рвался при скрытии шторки Chrome */
+            body::before {
+                content: "";
+                position: fixed;
+                top: -120px;
+                left: -120px;
+                right: -120px;
+                bottom: -120px;
+                background-color: #020b1a;
                 background-image:
                     radial-gradient(
                         circle at 50% 50%,
@@ -118,21 +132,17 @@
                     40px 40px,
                     40px 40px;
                 animation: gridMove 15s linear infinite;
-                background-attachment: fixed;
+                will-change: transform;
+                z-index: -1;
+                pointer-events: none;
             }
 
             @keyframes gridMove {
                 0% {
-                    background-position:
-                        center,
-                        0px 0px,
-                        0px 0px;
+                    transform: translate3d(0, 0, 0);
                 }
                 100% {
-                    background-position:
-                        center,
-                        40px 40px,
-                        40px 40px;
+                    transform: translate3d(40px, 40px, 0);
                 }
             }
 
