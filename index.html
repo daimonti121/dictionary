@@ -587,10 +587,10 @@
                 </form>
             </div>
 
-            <div class="flex justify-center my-2">
+            <div class="flex flex-wrap justify-center gap-4 my-2">
                 <button
                     id="practice-btn"
-                    class="bg-[#020b1a] border-2 border-green-500 text-green-400 font-bold tracking-widest py-3 px-10 hover:bg-green-500 hover:text-black transition-all shadow-[0_0_15px_rgba(34,197,94,0.4)] hover:shadow-[0_0_25px_rgba(34,197,94,0.7)] uppercase flex items-center gap-2"
+                    class="bg-[#020b1a] border-2 border-green-500 text-green-400 font-bold tracking-widest py-3 px-8 hover:bg-green-500 hover:text-black transition-all shadow-[0_0_15px_rgba(34,197,94,0.4)] hover:shadow-[0_0_25px_rgba(34,197,94,0.7)] uppercase flex items-center gap-2"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -608,20 +608,47 @@
                     </svg>
                     Запуск симуляции
                 </button>
+
+                <button
+                    id="review-practice-btn"
+                    class="bg-[#020b1a] border-2 border-yellow-500 text-yellow-400 font-bold tracking-widest py-3 px-6 hover:bg-yellow-500 hover:text-black transition-all shadow-[0_0_15px_rgba(234,179,8,0.3)] hover:shadow-[0_0_25px_rgba(234,179,8,0.6)] uppercase flex items-center gap-2"
+                >
+                    <span>★ Повтор:</span>
+                    <span id="review-count-btn" class="font-mono">0</span>
+                </button>
             </div>
 
             <div
                 class="bg-[#041124] bg-opacity-80 border border-cyan-800 p-6 relative neon-border mb-10 backdrop-blur-sm"
             >
                 <div
-                    class="flex justify-between items-center mb-4 border-b border-cyan-900 pb-2"
+                    class="flex flex-wrap justify-between items-center gap-2 mb-4 border-b border-cyan-900 pb-2"
                 >
                     <h2 class="text-lg tracking-widest uppercase text-cyan-300">
                         > База данных
                     </h2>
-                    <div class="text-sm text-cyan-600">
-                        RECORDS:
-                        <span id="word-count" class="text-cyan-300">0</span>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="flex text-xs font-mono border border-cyan-800"
+                        >
+                            <button
+                                id="filter-all-btn"
+                                class="px-2 py-1 bg-cyan-900 text-cyan-200 transition-colors"
+                            >
+                                ВСЕ
+                            </button>
+                            <button
+                                id="filter-review-btn"
+                                class="px-2 py-1 bg-black text-yellow-500 hover:bg-yellow-950 transition-colors"
+                            >
+                                ★ ПОВТОР (<span id="review-count-filter">0</span
+                                >)
+                            </button>
+                        </div>
+                        <div class="text-sm text-cyan-600">
+                            RECORDS:
+                            <span id="word-count" class="text-cyan-300">0</span>
+                        </div>
                     </div>
                 </div>
 
@@ -697,47 +724,27 @@
                 <span id="total-cards-num" class="text-cyan-700">10</span>
             </div>
 
-            <div
-                id="flashcard"
-                class="w-full max-w-md h-72 perspective-1000 cursor-pointer relative"
-            >
-                <div
-                    class="card-inner relative w-full h-full transform-style-3d"
-                >
-                    <div
-                        class="absolute w-full h-full backface-hidden bg-[#041124] border-2 border-cyan-500 flex flex-col justify-center items-center p-6 text-center neon-border shadow-[0_0_30px_rgba(6,182,212,0.2)]"
-                    >
-                        <div
-                            class="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-cyan-400"
-                        ></div>
-                        <div
-                            class="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-cyan-400"
-                        ></div>
-                        <span
-                            class="text-5xl font-bold text-cyan-200 tracking-wider"
-                            id="card-eng"
-                        ></span>
-                        <span
-                            class="text-xl text-cyan-500 mt-4 font-mono"
-                            id="card-trans"
-                        ></span>
+            <div id="flashcard" class="w-full max-w-md h-72 perspective-1000 cursor-pointer relative">
+                <!-- Кнопка отправки на повторное запоминание -->
+                <button id="toggle-review-btn" type="button" title="Отправить на повторное запоминание [Клавиша R]"
+                    class="absolute top-3 right-3 z-20 px-2.5 py-1 text-xs font-mono uppercase tracking-wider border border-cyan-700 bg-[#020b1a] bg-opacity-90 text-cyan-500 hover:border-yellow-400 hover:text-yellow-400 transition-all flex items-center gap-1.5">
+                    <span id="review-star-icon">☆</span>
+                    <span id="review-btn-text">На повтор</span>
+                </button>
+
+                <div class="card-inner relative w-full h-full transform-style-3d">
+                    <div class="absolute w-full h-full backface-hidden bg-[#041124] border-2 border-cyan-500 flex flex-col justify-center items-center p-6 text-center neon-border shadow-[0_0_30px_rgba(6,182,212,0.2)]">
+                        <div class="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-cyan-400"></div>
+                        <div class="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-cyan-400"></div>
+                        <span class="text-5xl font-bold text-cyan-200 tracking-wider" id="card-eng"></span>
+                        <span class="text-xl text-cyan-500 mt-4 font-mono" id="card-trans"></span>
                         <div class="absolute bottom-6 w-full text-center">
-                            <span
-                                class="text-xs text-cyan-700 uppercase animate-pulse"
-                                >[ Клик для дешифровки ]</span
-                            >
+                            <span class="text-xs text-cyan-700 uppercase animate-pulse">[ Клик для дешифровки ]</span>
                         </div>
                     </div>
-                    <div
-                        class="absolute w-full h-full backface-hidden bg-cyan-900 border-2 border-cyan-400 flex flex-col justify-center items-center p-6 text-center rotate-y-180 neon-border shadow-[0_0_30px_rgba(6,182,212,0.4)]"
-                    >
-                        <div
-                            class="absolute top-0 left-0 w-full h-1 bg-cyan-400"
-                        ></div>
-                        <span
-                            class="text-4xl font-bold text-[#010612] uppercase tracking-wider bg-cyan-400 px-4 py-2"
-                            id="card-ukr"
-                        ></span>
+                    <div class="absolute w-full h-full backface-hidden bg-cyan-900 border-2 border-cyan-400 flex flex-col justify-center items-center p-6 text-center rotate-y-180 neon-border shadow-[0_0_30px_rgba(6,182,212,0.4)]">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-cyan-400"></div>
+                        <span class="text-4xl font-bold text-[#010612] uppercase tracking-wider bg-cyan-400 px-4 py-2" id="card-ukr"></span>
                     </div>
                 </div>
             </div>
@@ -1001,6 +1008,7 @@
             let words = [];
             let practiceWords = [];
             let currentCardIndex = 0;
+            let currentFilter = 'all'; // 'all' или 'review'
 
             const form = document.getElementById('add-word-form');
             const engInput = document.getElementById('eng-input');
@@ -1014,7 +1022,23 @@
             const modal = document.getElementById('modal');
             const closeModalBtn = document.getElementById('close-modal');
             const practiceBtn = document.getElementById('practice-btn');
+            const reviewPracticeBtn = document.getElementById(
+                'review-practice-btn',
+            );
+            const reviewCountBtn = document.getElementById('review-count-btn');
+            const reviewCountFilter = document.getElementById(
+                'review-count-filter',
+            );
+            const filterAllBtn = document.getElementById('filter-all-btn');
+            const filterReviewBtn =
+                document.getElementById('filter-review-btn');
+
             const flashcard = document.getElementById('flashcard');
+            const toggleReviewBtn =
+                document.getElementById('toggle-review-btn');
+            const reviewStarIcon = document.getElementById('review-star-icon');
+            const reviewBtnText = document.getElementById('review-btn-text');
+
             const cardEng = document.getElementById('card-eng');
             const cardTrans = document.getElementById('card-trans');
             const cardUkr = document.getElementById('card-ukr');
@@ -1046,8 +1070,14 @@
                 'close-duplicate-modal',
             );
 
-            // Пошук
+            // Поиск
             const searchInput = document.getElementById('search-input');
+
+            function updateReviewCounters() {
+                const count = words.filter((w) => w.needsReview).length;
+                reviewCountBtn.innerText = count;
+                reviewCountFilter.innerText = count;
+            }
 
             async function loadWords() {
                 words = [];
@@ -1061,11 +1091,12 @@
                         words.push({ id: doc.id, ...doc.data() });
                     });
                     loadingMsg.style.display = 'none';
+                    updateReviewCounters();
                     renderList();
                 } catch (error) {
-                    console.error('Помилка завантаження:', error);
+                    console.error('Ошибка загрузки:', error);
                     loadingMsg.innerText =
-                        '[ERROR] Збій підключення до бази даних.';
+                        '[ERROR] Сбой подключения к базе данных.';
                     loadingMsg.classList.replace(
                         'text-cyan-600',
                         'text-red-500',
@@ -1075,93 +1106,95 @@
 
             function renderList(newWordId = null) {
                 wordList.innerHTML = '';
-                wordCount.innerText = words.length;
+                updateReviewCounters();
 
-                if (words.length === 0) {
-                    wordList.innerHTML =
-                        '<li id="no-data-msg" class="text-cyan-700 text-center py-4 border border-cyan-900 border-dashed bg-[#020b1a] bg-opacity-50">NO DATA FOUND</li>';
+                const displayedWords =
+                    currentFilter === 'review'
+                        ? words.filter((w) => w.needsReview)
+                        : words;
+
+                wordCount.innerText = displayedWords.length;
+
+                if (displayedWords.length === 0) {
+                    const emptyText =
+                        currentFilter === 'review'
+                            ? 'СПИСОК ПОВТОРЕНИЯ ПУСТ // ВСЕ СЛОВА УСВОЕНЫ'
+                            : 'NO DATA FOUND';
+                    wordList.innerHTML = `<li id="no-data-msg" class="text-cyan-700 text-center py-4 border border-cyan-900 border-dashed bg-[#020b1a] bg-opacity-50">${emptyText}</li>`;
                     return;
                 }
 
-                words.forEach((word) => {
+                displayedWords.forEach((word) => {
                     const isNew = word.id === newWordId;
                     const li = document.createElement('li');
 
                     li.id = `word-item-${word.id}`;
-                    // Додано клас word-row для нашої нової CSS логіки
-                    li.className = `word-row flex items-center justify-between bg-[#020b1a] bg-opacity-80 p-3 border-l-2 border-cyan-700 hover:border-cyan-400 transition-colors group overflow-hidden cursor-pointer ${isNew ? 'animate-new-word' : ''}`;
+                    const borderClass = word.needsReview
+                        ? 'border-yellow-500'
+                        : 'border-cyan-700 hover:border-cyan-400';
+                    li.className = `word-row flex items-center justify-between bg-[#020b1a] bg-opacity-80 p-3 border-l-2 ${borderClass} transition-colors group overflow-hidden cursor-pointer ${isNew ? 'animate-new-word' : ''}`;
 
-                    // Зверни увагу: класи тут спрощені, бо керування макетом тепер бере на себе CSS вище
                     const transcriptionHtml = word.transcription
                         ? `<span class="word-trans text-cyan-600 font-mono text-sm group-hover:text-cyan-400 transition-colors">[${word.transcription}]</span>`
                         : '';
+                    const starBadge = word.needsReview
+                        ? `<span class="text-yellow-400 text-xs mr-1.5" title="На повторении">★</span>`
+                        : '';
 
                     li.innerHTML = `
-                    <div class="flex items-center justify-between w-full overflow-hidden">
-                        
-                        <div class="word-details flex-grow select-none pr-2">
-                            <div class="word-eng-group">
-                                <span class="word-eng font-bold text-lg text-cyan-200 group-hover:text-white transition-colors">${word.english}</span>
-                                ${transcriptionHtml}
+                        <div class="flex items-center justify-between w-full overflow-hidden">
+                            <div class="word-details flex-grow select-none pr-2">
+                                <div class="word-eng-group">
+                                    ${starBadge}<span class="word-eng font-bold text-lg text-cyan-200 group-hover:text-white transition-colors">${word.english}</span>
+                                    ${transcriptionHtml}
+                                </div>
+                                <div class="word-ukr text-cyan-500 uppercase text-sm">${word.ukrainian}</div>
                             </div>
-                            <div class="word-ukr text-cyan-500 uppercase text-sm">${word.ukrainian}</div>
+                            
+                            <div class="action-btns hidden flex-shrink-0 ml-1 pl-2 border-l border-cyan-800">
+                                <button class="toggle-list-review-btn ${word.needsReview ? 'text-yellow-400' : 'text-cyan-800'} hover:text-yellow-400 p-2 transition-colors" data-id="${word.id}" title="${word.needsReview ? 'Убрать из повтора' : 'На повтор'}">
+                                    <span class="text-base leading-none pointer-events-none">${word.needsReview ? '★' : '☆'}</span>
+                                </button>
+                                <button class="edit-btn text-cyan-800 hover:text-yellow-500 p-2 transition-colors" data-id="${word.id}" title="Редактировать">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                    </svg>
+                                </button>
+                                <button class="delete-btn text-cyan-800 hover:text-red-500 p-2 transition-colors" data-id="${word.id}" title="Удалить">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
-                        
-                        <div class="action-btns hidden flex-shrink-0 ml-1 pl-2 border-l border-cyan-800">
-                            <button class="edit-btn text-cyan-800 hover:text-yellow-500 p-2 transition-colors" data-id="${word.id}" title="Редактировать">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                </svg>
-                            </button>
-                            <button class="delete-btn text-cyan-800 hover:text-red-500 p-2 transition-colors" data-id="${word.id}" title="Удалить">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                `;
+                    `;
 
-                    // Обробник кліку для розгортання рядка
                     li.addEventListener('click', (e) => {
-                        // Якщо клік був по самій кнопці - нічого не згортаємо, даємо відпрацювати вікну
                         if (e.target.closest('button')) return;
 
                         const btns = li.querySelector('.action-btns');
                         const isHidden = btns.classList.contains('hidden');
 
-                        // 1. Спочатку ховаємо всі відкриті рядки
                         document
                             .querySelectorAll('.action-btns')
                             .forEach((el) => {
                                 el.classList.add('hidden');
                                 el.classList.remove('flex');
-
                                 const pLi = el.closest('li');
-                                pLi.classList.remove('is-expanded'); // Знімаємо клас розгортання
+                                pLi.classList.remove('is-expanded');
                                 pLi.classList.replace(
                                     'bg-[#082f49]',
                                     'bg-[#020b1a]',
                                 );
-                                pLi.classList.replace(
-                                    'border-cyan-400',
-                                    'border-cyan-700',
-                                );
                             });
 
-                        // 2. Якщо рядок, по якому клікнули, був закритий — відкриваємо його
                         if (isHidden) {
                             btns.classList.remove('hidden');
                             btns.classList.add('flex');
-
-                            li.classList.add('is-expanded'); // Додаємо клас розгортання тексту
+                            li.classList.add('is-expanded');
                             li.classList.replace(
                                 'bg-[#020b1a]',
                                 'bg-[#082f49]',
-                            );
-                            li.classList.replace(
-                                'border-cyan-700',
-                                'border-cyan-400',
                             );
                         }
                     });
@@ -1169,7 +1202,19 @@
                     wordList.appendChild(li);
                 });
 
-                // Обробники кнопок видалення
+                // Кнопка звёздочки прямо в списке
+                document
+                    .querySelectorAll('.toggle-list-review-btn')
+                    .forEach((btn) => {
+                        btn.addEventListener('click', async (e) => {
+                            const id = e.target
+                                .closest('.toggle-list-review-btn')
+                                .getAttribute('data-id');
+                            await toggleWordReviewStatus(id);
+                        });
+                    });
+
+                // Обработчики для удаления
                 document.querySelectorAll('.delete-btn').forEach((btn) => {
                     btn.addEventListener('click', (e) => {
                         const btnElement = e.target.closest('.delete-btn');
@@ -1179,7 +1224,7 @@
                     });
                 });
 
-                // Обробники кнопок редагування
+                // Обработчики для редактирования
                 document.querySelectorAll('.edit-btn').forEach((btn) => {
                     btn.addEventListener('click', (e) => {
                         const btnElement = e.target.closest('.edit-btn');
@@ -1199,13 +1244,77 @@
                     });
                 });
 
-                // Застосування пошуку
                 if (searchInput.value.trim() !== '') {
                     searchInput.dispatchEvent(new Event('input'));
                 }
             }
 
-            // Обробник пошуку
+            // Переключение фильтров списка ("ВСЕ" / "★ ПОВТОР")
+            filterAllBtn.addEventListener('click', () => {
+                currentFilter = 'all';
+                filterAllBtn.className =
+                    'px-2 py-1 bg-cyan-900 text-cyan-200 transition-colors';
+                filterReviewBtn.className =
+                    'px-2 py-1 bg-black text-yellow-500 hover:bg-yellow-950 transition-colors';
+                renderList();
+            });
+
+            filterReviewBtn.addEventListener('click', () => {
+                currentFilter = 'review';
+                filterReviewBtn.className =
+                    'px-2 py-1 bg-yellow-600 text-black font-bold transition-colors';
+                filterAllBtn.className =
+                    'px-2 py-1 bg-black text-cyan-500 hover:bg-cyan-950 transition-colors';
+                renderList();
+            });
+
+            // Функция переключения статуса повторения в Firestore и локально
+            async function toggleWordReviewStatus(id) {
+                const word = words.find((w) => w.id === id);
+                if (!word) return;
+
+                const newStatus = !word.needsReview;
+                word.needsReview = newStatus; // Мгновенный отклик в UI
+
+                // Обновляем в practiceWords, если открыта симуляция
+                const pWord = practiceWords.find((w) => w.id === id);
+                if (pWord) pWord.needsReview = newStatus;
+
+                updateReviewButtonUI(newStatus);
+                renderList();
+
+                try {
+                    const wordRef = doc(db, 'words', id);
+                    await updateDoc(wordRef, { needsReview: newStatus });
+                } catch (error) {
+                    console.error('Ошибка обновления статуса повтора:', error);
+                }
+            }
+
+            function updateReviewButtonUI(isReview) {
+                if (isReview) {
+                    toggleReviewBtn.className =
+                        'absolute top-3 right-3 z-20 px-2.5 py-1 text-xs font-mono uppercase tracking-wider border border-yellow-400 bg-yellow-950 text-yellow-300 shadow-[0_0_12px_rgba(234,179,8,0.5)] transition-all flex items-center gap-1.5';
+                    reviewStarIcon.innerText = '★';
+                    reviewBtnText.innerText = 'В списке повтора';
+                } else {
+                    toggleReviewBtn.className =
+                        'absolute top-3 right-3 z-20 px-2.5 py-1 text-xs font-mono uppercase tracking-wider border border-cyan-700 bg-[#020b1a] bg-opacity-90 text-cyan-500 hover:border-yellow-400 hover:text-yellow-400 transition-all flex items-center gap-1.5';
+                    reviewStarIcon.innerText = '☆';
+                    reviewBtnText.innerText = 'На повтор';
+                }
+            }
+
+            // Клик по кнопке "На повтор" внутри карточки (останавливаем всплытие, чтобы карточка не крутилась)
+            toggleReviewBtn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                const currentWord = practiceWords[currentCardIndex];
+                if (currentWord) {
+                    await toggleWordReviewStatus(currentWord.id);
+                }
+            });
+
+            // Обработчик поиска
             searchInput.addEventListener('input', (e) => {
                 const query = e.target.value.toLowerCase();
                 const listItems = wordList.querySelectorAll(
@@ -1223,7 +1332,6 @@
                     }
                 });
 
-                // Повідомлення про відсутність результатів пошуку
                 let noResultsMsg = document.getElementById('no-results-msg');
 
                 if (!hasVisibleItems && listItems.length > 0) {
@@ -1242,14 +1350,12 @@
                 }
             });
 
-            // Логика отмены удаления
             cancelDeleteBtn.addEventListener('click', () => {
                 wordToDeleteId = null;
                 deleteModal.classList.add('hidden');
                 deleteModal.classList.remove('flex');
             });
 
-            // Логика подтверждения удаления
             confirmDeleteBtn.addEventListener('click', async () => {
                 if (!wordToDeleteId) return;
 
@@ -1269,19 +1375,16 @@
                 }, 400);
             });
 
-            // Закрытие модального окна дубликатов
             closeDuplicateModalBtn.addEventListener('click', () => {
                 duplicateModal.classList.add('hidden');
                 duplicateModal.classList.remove('flex');
             });
 
-            // Закрытие модального окна редактирования
             cancelEditBtn.addEventListener('click', () => {
                 editModal.classList.add('hidden');
                 editModal.classList.remove('flex');
             });
 
-            // Сохранение отредактированного слова
             editForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
 
@@ -1306,7 +1409,6 @@
                         ukrainian: ukr,
                     });
 
-                    // Обновляем локальный массив
                     const wordIndex = words.findIndex((w) => w.id === id);
                     if (wordIndex !== -1) {
                         words[wordIndex].english = eng;
@@ -1314,7 +1416,6 @@
                         words[wordIndex].ukrainian = ukr;
                     }
 
-                    // Перерисовываем список и закрываем окно
                     renderList(id);
                     editModal.classList.add('hidden');
                     editModal.classList.remove('flex');
@@ -1328,7 +1429,6 @@
                 }
             });
 
-            // Добавление нового слова
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const eng = engInput.value.trim();
@@ -1361,6 +1461,7 @@
                         english: eng,
                         transcription: trans,
                         ukrainian: ukr,
+                        needsReview: false,
                         createdAt: serverTimestamp(),
                     });
 
@@ -1369,6 +1470,7 @@
                         english: eng,
                         transcription: trans,
                         ukrainian: ukr,
+                        needsReview: false,
                     });
 
                     renderList(docRef.id);
@@ -1399,7 +1501,7 @@
                         submitBtn.disabled = false;
                     }, 1500);
                 } catch (error) {
-                    console.error('Помилка збереження:', error);
+                    console.error('Ошибка сохранения:', error);
                     alert('ACCESS DENIED: Ошибка записи в БД.');
                     submitBtn.innerText = '[ Загрузить в базу ]';
                     submitBtn.disabled = false;
@@ -1417,7 +1519,7 @@
                     words = words.filter((w) => w.id !== id);
                     renderList();
                 } catch (error) {
-                    console.error('Помилка видалення:', error);
+                    console.error('Ошибка удаления:', error);
                 }
             }
 
@@ -1433,6 +1535,7 @@
                 return array;
             }
 
+            // Обычная симуляция (по всем словам)
             practiceBtn.addEventListener('click', () => {
                 if (words.length === 0) {
                     alert('БАЗА ПУСТА. ДОБАВЬТЕ ДАННЫЕ.');
@@ -1445,25 +1548,42 @@
                 modal.classList.add('flex');
             });
 
+            // Симуляция только по словам на повторное запоминание
+            reviewPracticeBtn.addEventListener('click', () => {
+                const reviewList = words.filter((w) => w.needsReview);
+                if (reviewList.length === 0) {
+                    alert(
+                        'СПИСОК ПОВТОРЕНИЯ ПУСТ. ОТМЕТЬТЕ СЛОВА ЗВЁЗДОЧКОЙ [★] ВО ВРЕМЯ ТРЕНИРОВКИ.',
+                    );
+                    return;
+                }
+                practiceWords = shuffleArray([...reviewList]);
+                currentCardIndex = 0;
+                updateCard();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+
             closeModalBtn.addEventListener('click', () => {
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
                 flashcard.classList.remove('flipped');
             });
 
-            flashcard.addEventListener('click', () => {
+            flashcard.addEventListener('click', (e) => {
+                if (e.target.closest('#toggle-review-btn')) return;
                 flashcard.classList.toggle('flipped');
             });
 
             function updateCard() {
                 flashcard.classList.remove('flipped');
 
-                // Запуск анимации смены карточки
                 flashcard.classList.remove('animate-card-change');
                 void flashcard.offsetWidth;
                 flashcard.classList.add('animate-card-change');
 
                 const word = practiceWords[currentCardIndex];
+                updateReviewButtonUI(!!word.needsReview);
 
                 setTimeout(() => {
                     cardEng.innerText = word.english;
@@ -1490,13 +1610,11 @@
                 }
             });
 
-            // Глобальні перехоплення клавіатури
+            // Глобальные перехваты клавиатуры
             document.addEventListener('keydown', (e) => {
-                // Перехоплення Ctrl+F (або Cmd+F на Mac) для фокусу на нашому пошуку
                 if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
                     e.preventDefault();
                     searchInput.focus();
-                    // Прокрутка до рядка пошуку, якщо він поза екраном
                     searchInput.scrollIntoView({
                         behavior: 'smooth',
                         block: 'center',
@@ -1506,6 +1624,13 @@
                 if (!modal.classList.contains('hidden')) {
                     if (e.key === 'ArrowRight') nextBtn.click();
                     if (e.key === 'ArrowLeft') prevBtn.click();
+                    if (
+                        e.key.toLowerCase() === 'r' ||
+                        e.key.toLowerCase() === 'к'
+                    ) {
+                        e.preventDefault();
+                        toggleReviewBtn.click();
+                    }
                     if (e.key === ' ' || e.key === 'Enter') {
                         e.preventDefault();
                         flashcard.click();
