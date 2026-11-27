@@ -33,8 +33,8 @@
         </script>
         <style>
             /* =========================================
-           ЛОГІКА ВІДОБРАЖЕННЯ РЯДКІВ (ЗГОРНУТО/РОЗГОРНУТО)
-           ========================================= */
+            ЛОГІКА ВІДОБРАЖЕННЯ РЯДКІВ (ЗГОРНУТО/РОЗГОРНУТО)
+            ========================================= */
 
             /* 1. За замовчуванням (в один рядок) */
             .word-row .word-details {
@@ -96,21 +96,33 @@
                 white-space: normal;
                 word-break: break-word; /* Дозволяє переносити довгі слова */
             }
-            /* АНИМИРОВАННЫЙ ОСНОВНОЙ ФОН С СИНИМ СВЕЧЕНИЕМ */
-            body {
+            /* 1. Красим сам корневой html и скрываем стандартный скроллбар */
+            html {
                 background-color: #020b1a;
-                min-height: 100%;
-                overscroll-behavior-y: none; /* Убирает «оттягивание» экрана вверху и внизу */
+                scrollbar-width: none; /* Firefox */
+                -ms-overflow-style: none; /* IE/Edge */
             }
 
-            /* Выносим фон-сетку на фиксированный слой, чтобы он не рвался при скрытии шторки Chrome */
+            html::-webkit-scrollbar,
+            body::-webkit-scrollbar {
+                display: none; /* Chrome / Safari / Android WebView — убирает светлую полосу ползунка справа */
+            }
+
+            body {
+                background-color: #020b1a;
+                min-height: 100vh;
+                min-height: 100dvh;
+                overscroll-behavior-y: none;
+            }
+
+            /* 2. Фиксированная сетка с большим запасом на выезд адресной строки */
             body::before {
                 content: "";
                 position: fixed;
-                top: -120px;
-                left: -120px;
-                right: -120px;
-                bottom: -120px;
+                top: -150px;
+                left: -150px;
+                right: -150px;
+                bottom: -150px;
                 background-color: #020b1a;
                 background-image:
                     radial-gradient(
@@ -146,13 +158,13 @@
                 }
             }
 
-            /* ЭФФЕКТ CRT-МОНИТОРА */
+            /* 3. Виньетка CRT тоже с запасом по высоте, чтобы при рывке шторки Chrome не оставалось светлого зазора снизу */
             .crt-overlay {
                 position: fixed;
                 top: 0;
                 left: 0;
                 right: 0;
-                bottom: 0;
+                height: 120vh; /* Запас снизу перекрывает скрывающуюся адресную строку */
                 background:
                     linear-gradient(
                         rgba(18, 16, 16, 0) 50%,
